@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Physics Explosion</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 {
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .instructions {
+            color: white;
+            background: rgba(0,0,0,0.2);
+            padding: 15px 25px;
+            border-radius: 30px;
+            margin: 10px 0 20px;
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .game-container {
+            position: relative;
+            margin: 10px 0;
+        }
+        
+        #gameCanvas {
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        
+        #gameCanvas:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .config-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            width: 800px;
+        }
+        
+        .config-group {
+            margin: 15px 0;
+        }
+        
+        .config-row {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .config-label {
+            width: 200px;
+            font-weight: bold;
+        }
+        
+        .config-slider {
+            flex: 1;
+            margin: 0 15px;
+        }
+        
+        .config-value {
+            width: 50px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        button {
+            background: #6e8efb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            background: #5a7cff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .stats {
+            color: white;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 10px;
+            display: flex;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Emoji Physics Explosion</h1>
+    
+    <div class="instructions">
+        Click anywhere on the canvas to create an explosion of emojis with realistic physics!<br>
+        Hold down the mouse button to continuously generate emojis.
+    </div>
+    
+    <div class="stats">
+        <div>Emojis Shot: <span id="emojisShot">0</span></div>
+        <div>Active Physics Objects: <span id="physicsObjects">0</span></div>
+    </div>
+    
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+    </div>
+    
+    <div class="config-panel">
+        <h2>Configuration</h2>
+        <div class="config-group">
+            <div class="config-row">
+                <div class="config-label">Min Emoji Count:</div>
+                <input type="range" id="minEmojiCount" class="config-slider" min="1" max="20" value="8">
+                <div class="config-value" id="minEmojiCountValue">8</div>
+            </div>
+            <div class="config-row">
+                <div class="config-label">Max Emoji Count:</div>
+                <input type="range" id="maxEmojiCount" class="config-slider" min="1" max="50" value="20">
+                <div class="config-value" id="maxEmojiCountValue">20</div>
+            </div>
+        </div>
+        
+        <div class="config-group">
+            <div class="config-row">
+                <div class="config-label">Emission Interval (ms):</div>
+                <input type="range" id="emissionInterval" class="config-slider" min="50" max="1000" value="250">
+                <div class="config-value" id="emissionIntervalValue">250</div>
+            </div>
+        </div>
+        
+        <div class="config-group">
+            <div class="config-row">
+                <div class="config-label">Gravity:</div>
+                <input type="range" id="gravity" class="config-slider" min="0" max="1" step="0.05" value="0.2">
+                <div class="config-value" id="gravityValue">0.2</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="resetBtn">🔄 Reset</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
